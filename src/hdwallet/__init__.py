@@ -7,3 +7,4 @@ import hashlib
 import hmac
 import struct
 
+SECP_P = (1 << 256) - (1 << 32) - 977
