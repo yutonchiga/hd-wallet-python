@@ -53,3 +53,15 @@ def _rol32(val: int, bits: int) -> int:
     return ((val << bits) | (val >> (32 - bits))) & _MASK32
 
 
+def _rmd_f(rnd: int, x: int, y: int, z: int) -> int:
+    if rnd < 16:
+        return x ^ y ^ z
+    if rnd < 32:
+        return (x & y) | ((~x & _MASK32) & z)
+    if rnd < 48:
+        return (x | (~y & _MASK32)) ^ z
+    if rnd < 64:
+        return (x & z) | (y & (~z & _MASK32))
+    return x ^ (y | (~z & _MASK32))
+
+
