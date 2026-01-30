@@ -49,3 +49,7 @@ _KR = (1352829926, 1548603684, 1836072691, 2053994217, 0)
 _MASK32 = (1 << 32) - 1
 
 
+def _rol32(val: int, bits: int) -> int:
+    return ((val << bits) | (val >> (32 - bits))) & _MASK32
+
+
