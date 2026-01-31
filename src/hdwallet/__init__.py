@@ -65,3 +65,28 @@ def _rmd_f(rnd: int, x: int, y: int, z: int) -> int:
     return x ^ (y | (~z & _MASK32))
 
 
+def ripemd160(data: bytes) -> bytes:
+    bit_len = len(data) * 8
+    padded = bytearray(data) + b"\x80"
+    while (len(padded) % 64) != 56:
+        padded.append(0)
+    padded += struct.pack("<Q", bit_len)
+    h0, h1, h2, h3, h4 = 1732584193, 4023233417, 2562383102, 271733878, 3285377520
+    for offset in range(0, len(padded), 64):
+        words = struct.unpack("<16I", padded[offset:offset + 64])
+        al, bl, cl, dl, el = h0, h1, h2, h3, h4
+        ar, br, cr, dr, er = h0, h1, h2, h3, h4
+        for j in range(80):
+            tl = (_rol32((al + _rmd_f(j, bl, cl, dl) + words[_RL[j]] + _KL[j // 16]) & _MASK32, _SL[j]) + el) & _MASK32
+            al, bl, cl, dl, el = el, tl, bl, _rol32(cl, 10), dl
+            tr = (_rol32((ar + _rmd_f(79 - j, br, cr, dr) + words[_RR[j]] + _KR[j // 16]) & _MASK32, _SR[j]) + er) & _MASK32
+            ar, br, cr, dr, er = er, tr, br, _rol32(cr, 10), dr
+        t = (h1 + cl + dr) & _MASK32
+        h1 = (h2 + dl + er) & _MASK32
+        h2 = (h3 + el + ar) & _MASK32
+        h3 = (h4 + al + br) & _MASK32
+        h4 = (h0 + bl + cr) & _MASK32
+        h0 = t
+    return struct.pack("<5I", h0, h1, h2, h3, h4)
+
+
