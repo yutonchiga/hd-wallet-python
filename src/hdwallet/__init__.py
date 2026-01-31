@@ -90,3 +90,7 @@ def ripemd160(data: bytes) -> bytes:
     return struct.pack("<5I", h0, h1, h2, h3, h4)
 
 
+def hash160(data: bytes) -> bytes:
+    return ripemd160(hashlib.sha256(data).digest())
+
+
