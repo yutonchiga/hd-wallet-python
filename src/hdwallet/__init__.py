@@ -109,3 +109,23 @@ def base58check_encode(payload: bytes) -> str:
     return ("1" * leading_zeros) + "".join(reversed(chars))
 
 
+def base58check_decode(encoded: str) -> bytes:
+    if not encoded:
+        raise ValueError("Empty Base58Check string")
+    leading_ones = len(encoded) - len(encoded.lstrip("1"))
+    num = 0
+    for ch in encoded:
+        idx = BASE58_ALPHABET.find(ch)
+        if idx < 0:
+            raise ValueError(f"Invalid Base58 character: {ch}")
+        num = num * 58 + idx
+    body = num.to_bytes((num.bit_length() + 7) // 8, "big") if num > 0 else b""
+    raw = (b"\x00" * leading_ones) + body
+    if len(raw) < 5:
+        raise ValueError("Truncated Base58Check payload")
+    payload, checksum = raw[:-4], raw[-4:]
+    if _double_sha256(payload)[:4] != checksum:
+        raise ValueError("Base58Check checksum mismatch")
+    return payload
+
+
