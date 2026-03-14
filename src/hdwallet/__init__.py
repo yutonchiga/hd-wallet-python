@@ -129,3 +129,21 @@ def base58check_decode(encoded: str) -> bytes:
     return payload
 
 
+def _point_add(p1: tuple[int, int] | None, p2: tuple[int, int] | None) -> tuple[int, int] | None:
+    if p1 is None:
+        return p2
+    if p2 is None:
+        return p1
+    x1, y1 = p1
+    x2, y2 = p2
+    if x1 == x2 and (y1 + y2) % SECP_P == 0:
+        return None
+    if x1 == x2 and y1 == y2:
+        slope = (3 * x1 * x1 * pow(2 * y1, -1, SECP_P)) % SECP_P
+    else:
+        slope = ((y2 - y1) * pow(x2 - x1, -1, SECP_P)) % SECP_P
+    x3 = (slope * slope - x1 - x2) % SECP_P
+    y3 = (slope * (x1 - x3) - y1) % SECP_P
+    return (x3, y3)
+
+
