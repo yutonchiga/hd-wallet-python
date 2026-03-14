@@ -147,3 +147,19 @@ def _point_add(p1: tuple[int, int] | None, p2: tuple[int, int] | None) -> tuple[
     return (x3, y3)
 
 
+def _scalar_mul(scalar: int, point: tuple[int, int] = (SECP_GX, SECP_GY)) -> tuple[int, int]:
+    k = scalar % SECP_N
+    if k == 0:
+        raise ValueError("Zero scalar is out of curve range")
+    acc: tuple[int, int] | None = None
+    addend: tuple[int, int] | None = point
+    while k > 0:
+        if k & 1:
+            acc = _point_add(acc, addend)
+        addend = _point_add(addend, addend)
+        k >>= 1
+    if acc is None:
+        raise ValueError("Resulting curve point at infinity")
+    return acc
+
+
