@@ -98,3 +98,14 @@ def _double_sha256(data: bytes) -> bytes:
     return hashlib.sha256(hashlib.sha256(data).digest()).digest()
 
 
+def base58check_encode(payload: bytes) -> str:
+    raw = payload + _double_sha256(payload)[:4]
+    leading_zeros = len(raw) - len(raw.lstrip(b"\x00"))
+    num = int.from_bytes(raw, "big")
+    chars: list[str] = []
+    while num > 0:
+        num, rem = divmod(num, 58)
+        chars.append(BASE58_ALPHABET[rem])
+    return ("1" * leading_zeros) + "".join(reversed(chars))
+
+
