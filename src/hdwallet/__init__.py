@@ -169,3 +169,18 @@ def compress_point(point: tuple[int, int]) -> bytes:
     return bytes((prefix,)) + x.to_bytes(32, "big")
 
 
+def decompress_pubkey(pub_bytes: bytes) -> tuple[int, int]:
+    if len(pub_bytes) != 33 or pub_bytes[0] not in (2, 3):
+        raise ValueError("Invalid compressed secp256k1 public key")
+    x = int.from_bytes(pub_bytes[1:], "big")
+    if x >= SECP_P:
+        raise ValueError("Public key x coordinate exceeds field prime")
+    y_sq = (pow(x, 3, SECP_P) + 7) % SECP_P
+    y = pow(y_sq, (SECP_P + 1) // 4, SECP_P)
+    if (y * y) % SECP_P != y_sq:
+        raise ValueError("Point does not lie on secp256k1")
+    if (y & 1) != (pub_bytes[0] & 1):
+        y = SECP_P - y
+    return (x, y)
+
+
