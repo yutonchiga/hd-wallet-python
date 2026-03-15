@@ -326,3 +326,15 @@ class ExtendedKey:
         )
         return base58check_encode(payload)
 
+    def to_xpub(self) -> str:
+        pub = self.public_bytes()
+        payload = (
+            XPUB_VERSION
+            + bytes((self.depth,))
+            + self.parent_fingerprint
+            + self.child_index.to_bytes(4, "big")
+            + self.chain_code
+            + pub
+        )
+        return base58check_encode(payload)
+
