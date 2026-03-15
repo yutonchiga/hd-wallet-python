@@ -192,3 +192,23 @@ def mnemonic_to_seed(mnemonic: str, passphrase: str = "") -> bytes:
     return hashlib.pbkdf2_hmac("sha512", clean_words.encode("utf-8"), salt, 2048, dklen=64)
 
 
+def parse_derivation_path(path: str) -> list[int]:
+    cleaned = path.strip()
+    if not cleaned:
+        return []
+    parts = cleaned.split("/")
+    if parts[0] == "m":
+        parts = parts[1:]
+    indices: list[int] = []
+    for part in parts:
+        if not part:
+            continue
+        hardened = part.endswith("'") or part.endswith("h") or part.endswith("H")
+        digits = part[:-1] if hardened else part
+        idx = int(digits)
+        if idx < 0 or idx >= HARDENED_OFFSET:
+            raise ValueError(f"Derivation index out of range: {part}")
+        indices.append(idx + HARDENED_OFFSET if hardened else idx)
+    return indices
+
+
