@@ -232,3 +232,7 @@ class ExtendedKey:
             raise ValueError("Derived master scalar outside curve order")
         return cls(0, b"\x00\x00\x00\x00", 0, ir, il, True)
 
+    @classmethod
+    def from_mnemonic(cls, mnemonic: str, passphrase: str = "") -> ExtendedKey:
+        return cls.from_seed(mnemonic_to_seed(mnemonic, passphrase))
+
