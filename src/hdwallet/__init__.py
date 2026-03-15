@@ -212,3 +212,12 @@ def parse_derivation_path(path: str) -> list[int]:
     return indices
 
 
+@dataclass(frozen=True)
+class ExtendedKey:
+    depth: int
+    parent_fingerprint: bytes
+    child_index: int
+    chain_code: bytes
+    key_material: bytes
+    is_prv: bool
+
