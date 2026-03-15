@@ -265,3 +265,6 @@ class ExtendedKey:
         scalar = int.from_bytes(self.key_material, "big")
         return compress_point(_scalar_mul(scalar))
 
+    def fingerprint(self) -> bytes:
+        return hash160(self.public_bytes())[:4]
+
