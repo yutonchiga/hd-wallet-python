@@ -268,3 +268,15 @@ class ExtendedKey:
     def fingerprint(self) -> bytes:
         return hash160(self.public_bytes())[:4]
 
+    def neutered(self) -> ExtendedKey:
+        if not self.is_prv:
+            return self
+        return ExtendedKey(
+            depth=self.depth,
+            parent_fingerprint=self.parent_fingerprint,
+            child_index=self.child_index,
+            chain_code=self.chain_code,
+            key_material=self.public_bytes(),
+            is_prv=False,
+        )
+
