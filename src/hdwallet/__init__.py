@@ -236,3 +236,26 @@ class ExtendedKey:
     def from_mnemonic(cls, mnemonic: str, passphrase: str = "") -> ExtendedKey:
         return cls.from_seed(mnemonic_to_seed(mnemonic, passphrase))
 
+    @classmethod
+    def from_extended(cls, encoded: str) -> ExtendedKey:
+        raw = base58check_decode(encoded.strip())
+        if len(raw) != 78:
+            raise ValueError("Extended key payload must be 78 bytes")
+        version = raw[:4]
+        depth = raw[4]
+        parent_fp = raw[5:9]
+        child_idx = int.from_bytes(raw[9:13], "big")
+        chain_code = raw[13:45]
+        body = raw[45:]
+        if version == XPRV_VERSION:
+            if body[0] != 0:
+                raise ValueError("Invalid private extended key prefix byte")
+            scalar = int.from_bytes(body[1:], "big")
+            if scalar == 0 or scalar >= SECP_N:
+                raise ValueError("Invalid scalar in extended key")
+            return cls(depth, parent_fp, child_idx, chain_code, body[1:], True)
+        if version == XPUB_VERSION:
+            decompress_pubkey(body)
+            return cls(depth, parent_fp, child_idx, chain_code, body, False)
+        raise ValueError("Unsupported extended key version")
+
