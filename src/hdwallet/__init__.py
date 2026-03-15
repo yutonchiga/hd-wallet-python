@@ -163,3 +163,9 @@ def _scalar_mul(scalar: int, point: tuple[int, int] = (SECP_GX, SECP_GY)) -> tup
     return acc
 
 
+def compress_point(point: tuple[int, int]) -> bytes:
+    x, y = point
+    prefix = 3 if (y & 1) else 2
+    return bytes((prefix,)) + x.to_bytes(32, "big")
+
+
