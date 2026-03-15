@@ -306,3 +306,9 @@ class ExtendedKey:
             raise ValueError("Derived point at infinity")
         return ExtendedKey(self.depth + 1, fp, index, ir, compress_point(child_pt), False)
 
+    def derive_path(self, path: str) -> ExtendedKey:
+        node = self
+        for idx in parse_derivation_path(path):
+            node = node.derive_child(idx)
+        return node
+
