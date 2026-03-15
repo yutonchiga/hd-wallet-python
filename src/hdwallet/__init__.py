@@ -221,3 +221,14 @@ class ExtendedKey:
     key_material: bytes
     is_prv: bool
 
+    @classmethod
+    def from_seed(cls, seed: bytes) -> ExtendedKey:
+        if len(seed) < 16 or len(seed) > 64:
+            raise ValueError("BIP32 seed length must be between 16 and 64 bytes")
+        digest = hmac.new(b"Bitcoin seed", seed, hashlib.sha512).digest()
+        il, ir = digest[:32], digest[32:]
+        scalar = int.from_bytes(il, "big")
+        if scalar == 0 or scalar >= SECP_N:
+            raise ValueError("Derived master scalar outside curve order")
+        return cls(0, b"\x00\x00\x00\x00", 0, ir, il, True)
+
