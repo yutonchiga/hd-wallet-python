@@ -184,3 +184,11 @@ def decompress_pubkey(pub_bytes: bytes) -> tuple[int, int]:
     return (x, y)
 
 
+def mnemonic_to_seed(mnemonic: str, passphrase: str = "") -> bytes:
+    clean_words = " ".join(mnemonic.strip().split())
+    if not clean_words:
+        raise ValueError("Mnemonic phrase cannot be empty")
+    salt = ("mnemonic" + passphrase).encode("utf-8")
+    return hashlib.pbkdf2_hmac("sha512", clean_words.encode("utf-8"), salt, 2048, dklen=64)
+
+
