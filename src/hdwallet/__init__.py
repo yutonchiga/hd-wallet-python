@@ -312,3 +312,17 @@ class ExtendedKey:
             node = node.derive_child(idx)
         return node
 
+    def to_xprv(self) -> str:
+        if not self.is_prv:
+            raise ValueError("Watch-only node cannot export xprv")
+        payload = (
+            XPRV_VERSION
+            + bytes((self.depth,))
+            + self.parent_fingerprint
+            + self.child_index.to_bytes(4, "big")
+            + self.chain_code
+            + b"\x00"
+            + self.key_material
+        )
+        return base58check_encode(payload)
+
