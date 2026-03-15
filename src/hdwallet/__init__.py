@@ -259,3 +259,9 @@ class ExtendedKey:
             return cls(depth, parent_fp, child_idx, chain_code, body, False)
         raise ValueError("Unsupported extended key version")
 
+    def public_bytes(self) -> bytes:
+        if not self.is_prv:
+            return self.key_material
+        scalar = int.from_bytes(self.key_material, "big")
+        return compress_point(_scalar_mul(scalar))
+
