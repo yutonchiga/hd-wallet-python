@@ -280,3 +280,29 @@ class ExtendedKey:
             is_prv=False,
         )
 
+    def derive_child(self, index: int) -> ExtendedKey:
+        if index < 0 or index >= (1 << 32):
+            raise ValueError("Child index must fit in 32-bit unsigned integer")
+        hardened = index >= HARDENED_OFFSET
+        if hardened and not self.is_prv:
+            raise ValueError("Cannot derive hardened child from watch-only public key")
+        idx_bytes = index.to_bytes(4, "big")
+        data = (b"\x00" + self.key_material + idx_bytes) if hardened else (self.public_bytes() + idx_bytes)
+        digest = hmac.new(self.chain_code, data, hashlib.sha512).digest()
+        il, ir = digest[:32], digest[32:]
+        tweak = int.from_bytes(il, "big")
+        if tweak >= SECP_N:
+            raise ValueError("Child tweak exceeds curve order")
+        fp = self.fingerprint()
+        if self.is_prv:
+            parent_scalar = int.from_bytes(self.key_material, "big")
+            child_scalar = (tweak + parent_scalar) % SECP_N
+            if child_scalar == 0:
+                raise ValueError("Derived zero child scalar")
+            return ExtendedKey(self.depth + 1, fp, index, ir, child_scalar.to_bytes(32, "big"), True)
+        parent_pt = decompress_pubkey(self.key_material)
+        child_pt = _point_add(_scalar_mul(tweak), parent_pt)
+        if child_pt is None:
+            raise ValueError("Derived point at infinity")
+        return ExtendedKey(self.depth + 1, fp, index, ir, compress_point(child_pt), False)
+
