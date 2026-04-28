@@ -338,3 +338,7 @@ class ExtendedKey:
         )
         return base58check_encode(payload)
 
+    def to_p2pkh_address(self, net_prefix: int = 0) -> str:
+        return base58check_encode(bytes((net_prefix,)) + hash160(self.public_bytes()))
+
+
