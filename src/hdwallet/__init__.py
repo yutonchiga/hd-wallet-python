@@ -342,3 +342,12 @@ class ExtendedKey:
         return base58check_encode(bytes((net_prefix,)) + hash160(self.public_bytes()))
 
 
+@dataclass(frozen=True)
+class DerivedSlot:
+    chain: int
+    index: int
+    path: str
+    public_hex: str
+    address: str
+
+
