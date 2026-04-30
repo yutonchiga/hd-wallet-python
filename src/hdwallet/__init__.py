@@ -372,3 +372,6 @@ class HDWallet:
             raise ValueError("Account index must be non-negative")
         return self.master.derive_path(f"m/44'/{self.coin_type}'/{account}'")
 
+    def account_xpub(self, account: int = 0) -> str:
+        return self.account_node(account).neutered().to_xpub()
+
