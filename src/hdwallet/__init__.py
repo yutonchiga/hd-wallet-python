@@ -356,3 +356,7 @@ class HDWallet:
     master: ExtendedKey
     coin_type: int = 0
 
+    @classmethod
+    def from_mnemonic(cls, mnemonic: str, passphrase: str = "", coin_type: int = 0) -> HDWallet:
+        return cls(ExtendedKey.from_mnemonic(mnemonic, passphrase), coin_type=coin_type)
+
