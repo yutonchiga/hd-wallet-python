@@ -367,3 +367,8 @@ class HDWallet:
             raise ValueError("HDWallet.from_xprv requires a private extended key")
         return cls(node, coin_type=coin_type)
 
+    def account_node(self, account: int = 0) -> ExtendedKey:
+        if account < 0:
+            raise ValueError("Account index must be non-negative")
+        return self.master.derive_path(f"m/44'/{self.coin_type}'/{account}'")
+
