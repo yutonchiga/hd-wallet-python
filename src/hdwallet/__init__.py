@@ -360,3 +360,10 @@ class HDWallet:
     def from_mnemonic(cls, mnemonic: str, passphrase: str = "", coin_type: int = 0) -> HDWallet:
         return cls(ExtendedKey.from_mnemonic(mnemonic, passphrase), coin_type=coin_type)
 
+    @classmethod
+    def from_xprv(cls, encoded_xprv: str, coin_type: int = 0) -> HDWallet:
+        node = ExtendedKey.from_extended(encoded_xprv)
+        if not node.is_prv:
+            raise ValueError("HDWallet.from_xprv requires a private extended key")
+        return cls(node, coin_type=coin_type)
+
