@@ -375,3 +375,21 @@ class HDWallet:
     def account_xpub(self, account: int = 0) -> str:
         return self.account_node(account).neutered().to_xpub()
 
+    def derive_chain(self, account: int = 0, change: int = 0, count: int = 5, start: int = 0) -> list[DerivedSlot]:
+        if change not in (0, 1):
+            raise ValueError("BIP44 change chain must be 0 (receive) or 1 (change)")
+        chain_node = self.account_node(account).derive_child(change)
+        slots: list[DerivedSlot] = []
+        for idx in range(start, start + count):
+            leaf = chain_node.derive_child(idx)
+            slots.append(
+                DerivedSlot(
+                    chain=change,
+                    index=idx,
+                    path=f"m/44'/{self.coin_type}'/{account}'/{change}/{idx}",
+                    public_hex=leaf.public_bytes().hex(),
+                    address=leaf.to_p2pkh_address(),
+                )
+            )
+        return slots
+
