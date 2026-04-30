@@ -351,3 +351,8 @@ class DerivedSlot:
     address: str
 
 
+@dataclass
+class HDWallet:
+    master: ExtendedKey
+    coin_type: int = 0
+
