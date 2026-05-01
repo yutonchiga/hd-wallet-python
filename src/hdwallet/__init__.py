@@ -393,3 +393,6 @@ class HDWallet:
             )
         return slots
 
+    def derive_receive(self, account: int = 0, count: int = 5, start: int = 0) -> list[DerivedSlot]:
+        return self.derive_chain(account=account, change=0, count=count, start=start)
+
