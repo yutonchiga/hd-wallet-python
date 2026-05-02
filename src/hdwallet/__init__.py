@@ -399,3 +399,22 @@ class HDWallet:
     def derive_change(self, account: int = 0, count: int = 5, start: int = 0) -> list[DerivedSlot]:
         return self.derive_chain(account=account, change=1, count=count, start=start)
 
+    @staticmethod
+    def watch_only_chain(encoded_xpub: str, change: int = 0, count: int = 5, start: int = 0) -> list[DerivedSlot]:
+        if change not in (0, 1):
+            raise ValueError("BIP44 change chain must be 0 (receive) or 1 (change)")
+        acct_pub = ExtendedKey.from_extended(encoded_xpub).neutered()
+        chain_node = acct_pub.derive_child(change)
+        slots: list[DerivedSlot] = []
+        for idx in range(start, start + count):
+            leaf = chain_node.derive_child(idx)
+            slots.append(
+                DerivedSlot(
+                    chain=change,
+                    index=idx,
+                    path=f"{change}/{idx}",
+                    public_hex=leaf.public_bytes().hex(),
+                    address=leaf.to_p2pkh_address(),
+                )
+            )
+        return slots
