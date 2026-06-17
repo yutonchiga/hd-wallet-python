@@ -8,3 +8,6 @@ import unittest
 from hdwallet import ExtendedKey, HDWallet
 from hdwallet.runner import run_cli
 
+SAMPLE_MNEMONIC = "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about"
+
+
