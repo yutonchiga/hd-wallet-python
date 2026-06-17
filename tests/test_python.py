@@ -11,3 +11,4 @@ from hdwallet.runner import run_cli
 SAMPLE_MNEMONIC = "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about"
 
 
+class TestHDWalletPython(unittest.TestCase):
