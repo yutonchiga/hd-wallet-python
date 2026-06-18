@@ -1,0 +1,4 @@
+# HD Wallet Python
+
+An offline command-line tool for hierarchical deterministic wallet inspection. It validates BIP39 mnemonics, verifies SHA-256 checksums, repairs missing mnemonic entries, and derives receive and change addresses from a seed or an extended key. Everything runs locally with the Python standard library only, so no network access or third-party crypto packages are required.
+
