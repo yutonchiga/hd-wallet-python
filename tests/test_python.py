@@ -66,3 +66,5 @@ class TestHDWalletPython(unittest.TestCase):
         self.assertEqual(parsed_i["address"], recv[0].address)
 
 
+if __name__ == "__main__":
+    unittest.main()
