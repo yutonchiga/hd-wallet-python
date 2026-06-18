@@ -34,3 +34,35 @@ class TestHDWalletPython(unittest.TestCase):
         with self.assertRaises(ValueError):
             acct_watch.derive_path("0'")
 
+    def test_bip44_multi_account_and_cli_commands(self) -> None:
+        wallet = HDWallet.from_mnemonic(SAMPLE_MNEMONIC)
+        acct0_xpub = wallet.account_xpub(0)
+        acct1_xpub = wallet.account_xpub(1)
+        self.assertNotEqual(acct0_xpub, acct1_xpub)
+
+        recv = wallet.derive_receive(account=0, count=3)
+        chg = wallet.derive_change(account=0, count=2)
+        watch_recv = HDWallet.watch_only_chain(acct0_xpub, change=0, count=3)
+        watch_chg = HDWallet.watch_only_chain(acct0_xpub, change=1, count=2)
+
+        self.assertEqual([s.address for s in recv], [s.address for s in watch_recv])
+        self.assertEqual([s.public_hex for s in chg], [s.public_hex for s in watch_chg])
+        self.assertNotEqual(recv[0].address, chg[0].address)
+
+        code_d, out_d = run_cli(["derive", SAMPLE_MNEMONIC, "0", "2"])
+        self.assertEqual(code_d, 0)
+        parsed_d = json.loads(out_d)
+        self.assertEqual(parsed_d["account_xpub"], acct0_xpub)
+        self.assertEqual(len(parsed_d["receive"]), 2)
+
+        code_w, out_w = run_cli(["watch", acct0_xpub, "0", "2"])
+        self.assertEqual(code_w, 0)
+        parsed_w = json.loads(out_w)
+        self.assertEqual(parsed_w["slots"][1]["address"], recv[1].address)
+
+        code_i, out_i = run_cli(["inspect", acct0_xpub, "0/0"])
+        self.assertEqual(code_i, 0)
+        parsed_i = json.loads(out_i)
+        self.assertEqual(parsed_i["address"], recv[0].address)
+
+
