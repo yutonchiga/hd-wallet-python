@@ -6,3 +6,5 @@ An offline command-line tool for hierarchical deterministic wallet inspection. I
 
 The pipeline begins with input classification in `_load_wallet`.
 
+A single token longer than 80 characters with no whitespace is treated as an extended key and routed to `HDWallet.from_xprv`; anything else is treated as a mnemonic phrase and routed to `HDWallet.from_mnemonic`.
+
