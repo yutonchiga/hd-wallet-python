@@ -10,3 +10,5 @@ A single token longer than 80 characters with no whitespace is treated as an ext
 
 Mnemonic input is normalized by trimming surrounding whitespace, then split into words and checked against the BIP39 wordlist.
 
+Each word must exist in the list, and the trailing bits of the entropy block are recomputed as a SHA-256 checksum and compared with the checksum bits carried by the final word. A mismatch is rejected rather than silently corrected, which prevents deriving addresses from a mistyped phrase.
+
