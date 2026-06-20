@@ -12,3 +12,5 @@ Mnemonic input is normalized by trimming surrounding whitespace, then split into
 
 Each word must exist in the list, and the trailing bits of the entropy block are recomputed as a SHA-256 checksum and compared with the checksum bits carried by the final word. A mismatch is rejected rather than silently corrected, which prevents deriving addresses from a mistyped phrase.
 
+Once the seed is accepted, the wallet derives the master key, then walks the hardened and non-hardened path segments for the requested account index. `account_xpub` returns the serialized account-level extended public key, while `derive_receive` and `derive_change` produce the external and internal chains.
+
