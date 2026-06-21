@@ -14,3 +14,5 @@ Each word must exist in the list, and the trailing bits of the entropy block are
 
 Once the seed is accepted, the wallet derives the master key, then walks the hardened and non-hardened path segments for the requested account index. `account_xpub` returns the serialized account-level extended public key, while `derive_receive` and `derive_change` produce the external and internal chains.
 
+Extended keys are parsed and re-serialized with their version bytes, depth, parent fingerprint, child number, chain code, and key data intact, so a watch-only workflow can rebuild the same address sequence from an xpub alone.
+
