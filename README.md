@@ -20,3 +20,8 @@ Extended keys are parsed and re-serialized with their version bytes, depth, pare
 
 There is no configuration file and no environment variable that changes derivation behavior. Every parameter is passed positionally on the command line, which keeps runs reproducible and auditable.
 
+- `account` defaults to `0` when omitted from `derive`.
+- `count` defaults to `3` derived addresses per chain.
+- `change` defaults to `0` for `watch`, selecting the external chain.
+- `subpath` is optional for `inspect` and defaults to the root of the supplied key.
+
