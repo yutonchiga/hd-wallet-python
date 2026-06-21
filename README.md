@@ -16,3 +16,7 @@ Once the seed is accepted, the wallet derives the master key, then walks the har
 
 Extended keys are parsed and re-serialized with their version bytes, depth, parent fingerprint, child number, chain code, and key data intact, so a watch-only workflow can rebuild the same address sequence from an xpub alone.
 
+## Configuration
+
+There is no configuration file and no environment variable that changes derivation behavior. Every parameter is passed positionally on the command line, which keeps runs reproducible and auditable.
+
