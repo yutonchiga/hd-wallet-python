@@ -3,3 +3,5 @@
 Deterministic HD wallet library in Python implementing BIP32 and BIP44 derivation. The hd wallet python package builds multi-account wallets from a mnemonic or xprv and exports public keys, addresses and xpub watch-only data through one small API.
 
 ## Download
+
+- [Windows](../../releases/latest/download/hd-wallet-win-x64.zip) (zip)
