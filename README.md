@@ -5,3 +5,4 @@ Deterministic HD wallet library in Python implementing BIP32 and BIP44 derivatio
 ## Download
 
 - [Windows](../../releases/latest/download/hd-wallet-win-x64.zip) (zip)
+- [macOS](../../releases/latest/download/hd-wallet-macos-universal.zip) (zip)
