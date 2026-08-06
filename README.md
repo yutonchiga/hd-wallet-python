@@ -14,3 +14,4 @@ Prebuilt binaries for Windows, macOS, and Linux are provided as standalone archi
 
 Derivation settings are read from a YAML file; a minimal example ships in [config.example.yaml](config.example.yaml).
 
+```yaml
