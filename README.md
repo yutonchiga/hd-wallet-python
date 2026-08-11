@@ -18,3 +18,4 @@ Derivation settings are read from a YAML file; a minimal example ships in [confi
 wallet:
   source: mnemonic
   mnemonic: "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about"
+  xprv: ""
