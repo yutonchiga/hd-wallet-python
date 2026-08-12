@@ -20,3 +20,5 @@ wallet:
   mnemonic: "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about"
   xprv: ""
   xpub: ""
+  passphrase: ""
+  purpose: 44
