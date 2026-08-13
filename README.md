@@ -22,3 +22,4 @@ wallet:
   xpub: ""
   passphrase: ""
   purpose: 44
+  coin_type: 0
