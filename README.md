@@ -23,3 +23,4 @@ wallet:
   passphrase: ""
   purpose: 44
   coin_type: 0
+  account: 0
