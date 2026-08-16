@@ -24,3 +24,4 @@ wallet:
   purpose: 44
   coin_type: 0
   account: 0
+  change: 1
