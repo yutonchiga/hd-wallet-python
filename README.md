@@ -25,3 +25,5 @@ wallet:
   coin_type: 0
   account: 0
   change: 1
+  gap_limit: 20
+  watch_only: false
