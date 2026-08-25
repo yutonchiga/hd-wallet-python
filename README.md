@@ -28,3 +28,4 @@ wallet:
   gap_limit: 20
   watch_only: false
 ```
+
