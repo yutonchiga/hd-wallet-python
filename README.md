@@ -29,3 +29,5 @@ wallet:
   watch_only: false
 ```
 
+`source` accepts `mnemonic` or `xprv`. Use `watch_only: true` with an xpub to generate receive and change addresses without private key material.
+
