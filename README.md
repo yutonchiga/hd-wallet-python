@@ -25,3 +25,5 @@ There is no configuration file and no environment variable that changes derivati
 - `change` defaults to `0` for `watch`, selecting the external chain.
 - `subpath` is optional for `inspect` and defaults to the root of the supplied key.
 
+Because the tool is offline, no RPC endpoint, API key, or node URL is consulted. Keep mnemonic phrases and extended private keys out of shell history by reading them from a file or an interactive prompt in your own wrapper script.
+
