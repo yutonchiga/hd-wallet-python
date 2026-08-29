@@ -27,3 +27,7 @@ There is no configuration file and no environment variable that changes derivati
 
 Because the tool is offline, no RPC endpoint, API key, or node URL is consulted. Keep mnemonic phrases and extended private keys out of shell history by reading them from a file or an interactive prompt in your own wrapper script.
 
+## Running Workflows
+
+Three subcommands cover the common cases. The first argument is always the subcommand name.
+
