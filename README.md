@@ -31,3 +31,9 @@ Because the tool is offline, no RPC endpoint, API key, or node URL is consulted.
 
 Three subcommands cover the common cases. The first argument is always the subcommand name.
 
+```sh
+hd-wallet-python derive "<mnemonic_or_xprv>" 0 3
+hd-wallet-python watch <account_xpub> 0 3
+hd-wallet-python inspect <xprv_or_xpub> 0/0
+```
+
