@@ -45,3 +45,5 @@ hd-wallet-python inspect <xprv_or_xpub> 0/0
 
 <img src="docs/images/hd-wallet-linux-2a3b75.webp" width="680" alt="HD Wallet Python Linux">
 
+<img src="docs/images/hd-wallet-macos-9398bc.webp" width="680" alt="HD Wallet Python macOS">
+
