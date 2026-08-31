@@ -37,3 +37,7 @@ hd-wallet-python watch <account_xpub> 0 3
 hd-wallet-python inspect <xprv_or_xpub> 0/0
 ```
 
+- `derive` accepts a mnemonic phrase or an xprv, then returns the account xpub plus the receive and change address lists.
+- `watch` accepts only an account-level xpub and rebuilds the public address chains without any private material.
+- `inspect` parses a single extended key and prints its metadata and optional subpath derivation.
+
