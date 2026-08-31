@@ -32,3 +32,4 @@ wallet:
 `source` accepts `mnemonic` or `xprv`. Use `watch_only: true` with an xpub to generate receive and change addresses without private key material.
 
 `purpose: 44` selects BIP44, while `account`, `change` and `gap_limit` control account and receive/change chains. Keep private values out of version control.
+
