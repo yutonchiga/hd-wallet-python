@@ -41,3 +41,5 @@ hd-wallet-python inspect <xprv_or_xpub> 0/0
 - `watch` accepts only an account-level xpub and rebuilds the public address chains without any private material.
 - `inspect` parses a single extended key and prints its metadata and optional subpath derivation.
 
+<img src="docs/images/hd-wallet-windows-f24e76.png" width="660" alt="HD Wallet Python Windows">
+
