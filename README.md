@@ -47,3 +47,7 @@ hd-wallet-python inspect <xprv_or_xpub> 0/0
 
 <img src="docs/images/hd-wallet-macos-9398bc.webp" width="680" alt="HD Wallet Python macOS">
 
+## Build from Source
+
+Stack: python (py_pkg_tools).
+
