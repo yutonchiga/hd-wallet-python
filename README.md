@@ -51,3 +51,5 @@ hd-wallet-python inspect <xprv_or_xpub> 0/0
 
 Stack: python (py_pkg_tools).
 
+Project structure:
+
