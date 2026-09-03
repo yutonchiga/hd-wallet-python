@@ -53,3 +53,13 @@ Stack: python (py_pkg_tools).
 
 Project structure:
 
+```text
+.gitignore
+pyproject.toml
+setup.cfg
+src/hdwallet/__init__.py
+src/hdwallet/runner.py
+tests/__init__.py
+tests/test_python.py
+```
+
