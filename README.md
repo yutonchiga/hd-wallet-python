@@ -63,3 +63,5 @@ tests/__init__.py
 tests/test_python.py
 ```
 
+Local build and test commands:
+
