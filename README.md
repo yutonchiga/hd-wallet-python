@@ -70,3 +70,5 @@ python3 -m compileall -q .
 python3 -m unittest discover -s tests -v
 ```
 
+The package is published from `src/hdwallet`, so run the test suite from the repository root after the bytecode compile step succeeds. Tests exercise wordlist validation, checksum rejection, and deterministic derivation against fixed vectors.
+
