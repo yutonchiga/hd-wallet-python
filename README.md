@@ -33,3 +33,5 @@ wallet:
 
 `purpose: 44` selects BIP44, while `account`, `change` and `gap_limit` control account and receive/change chains. Keep private values out of version control.
 
+Supported settings:
+
