@@ -36,3 +36,4 @@ wallet:
 Supported settings:
 
 - `source`: input material, either `mnemonic` or `xprv`.
+- `purpose`: derivation scheme; `44` uses BIP44 account paths.
