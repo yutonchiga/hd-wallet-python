@@ -76,3 +76,5 @@ The package is published from `src/hdwallet`, so run the test suite from the rep
 
 Successful runs print a single JSON document to standard output with two-space indentation. The `derive` payload contains `account`, `account_xpub`, `receive`, and `change`; each address record is a serialized dataclass with its path and key material. Exit code `0` means the input parsed and every derivation completed.
 
+![HD Wallet Python verification output](docs/images/hd-wallet-view1-ee5b40.webp)
+
