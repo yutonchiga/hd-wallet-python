@@ -35,3 +35,4 @@ wallet:
 
 Supported settings:
 
+- `source`: input material, either `mnemonic` or `xprv`.
