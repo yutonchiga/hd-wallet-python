@@ -72,3 +72,7 @@ python3 -m unittest discover -s tests -v
 
 The package is published from `src/hdwallet`, so run the test suite from the repository root after the bytecode compile step succeeds. Tests exercise wordlist validation, checksum rejection, and deterministic derivation against fixed vectors.
 
+## Output & Diagnostics
+
+Successful runs print a single JSON document to standard output with two-space indentation. The `derive` payload contains `account`, `account_xpub`, `receive`, and `change`; each address record is a serialized dataclass with its path and key material. Exit code `0` means the input parsed and every derivation completed.
+
