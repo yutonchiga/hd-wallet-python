@@ -80,3 +80,5 @@ Successful runs print a single JSON document to standard output with two-space i
 
 A non-zero exit code is returned when no subcommand is given, when a required positional argument is missing, or when a mnemonic fails wordlist or checksum validation. In those cases the usage block is printed instead of JSON, so a wrapper script can branch on the exit status alone. Redirect stdout to a file to keep a durable record of a derivation session.
 
+## Troubleshooting
+
