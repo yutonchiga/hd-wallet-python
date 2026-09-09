@@ -90,3 +90,7 @@ The validator checks every word against the BIP39 list and recomputes the SHA-25
 
 Input is classified by shape: a token with no whitespace and more than 80 characters is parsed as an extended key. If your xprv is wrapped in quotes with stray whitespace, or is truncated, it falls into the mnemonic branch. Paste the full base58 string without line breaks.
 
+### Why does `watch` refuse my key?
+
+The watch workflow expects an account-level extended public key. Supplying an xprv, or an xpub at a deeper or shallower depth than the account level, produces a mismatch when the receive and change chains are built. Run `inspect` first to confirm the depth and version bytes.
+
