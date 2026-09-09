@@ -86,3 +86,7 @@ A non-zero exit code is returned when no subcommand is given, when a required po
 
 The validator checks every word against the BIP39 list and recomputes the SHA-256 checksum bits from the entropy. A single transposed or misspelled word changes both the word lookup and the checksum, so the phrase is refused. Confirm the word count is 12, 15, 18, 21, or 24 and that spacing is plain ASCII.
 
+### Why did my xprv get treated as a mnemonic?
+
+Input is classified by shape: a token with no whitespace and more than 80 characters is parsed as an extended key. If your xprv is wrapped in quotes with stray whitespace, or is truncated, it falls into the mnemonic branch. Paste the full base58 string without line breaks.
+
