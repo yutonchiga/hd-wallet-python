@@ -82,3 +82,7 @@ A non-zero exit code is returned when no subcommand is given, when a required po
 
 ## Troubleshooting
 
+### Why is my mnemonic rejected as invalid?
+
+The validator checks every word against the BIP39 list and recomputes the SHA-256 checksum bits from the entropy. A single transposed or misspelled word changes both the word lookup and the checksum, so the phrase is refused. Confirm the word count is 12, 15, 18, 21, or 24 and that spacing is plain ASCII.
+
