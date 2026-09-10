@@ -39,3 +39,4 @@ Supported settings:
 - `purpose`: derivation scheme; `44` uses BIP44 account paths.
 - `account` and `change`: chain numbers used for receive and change addresses.
 - `gap_limit`: number of unused addresses scanned before a chain is considered complete.
+- `watch_only`: export addresses and xpub data without private keys.
