@@ -41,3 +41,5 @@ Supported settings:
 - `gap_limit`: number of unused addresses scanned before a chain is considered complete.
 - `watch_only`: export addresses and xpub data without private keys.
 
+## Usage
+
