@@ -43,3 +43,4 @@ Supported settings:
 
 ## Usage
 
+The screenshots below show the same derivation run on each desktop platform.
