@@ -45,3 +45,4 @@ Supported settings:
 
 The screenshots below show the same derivation run on each desktop platform.
 
+<img src="docs/images/hd-wallet-windows-f24e76.png" width="660" alt="hd-wallet Windows">
