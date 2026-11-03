@@ -49,3 +49,4 @@ The screenshots below show the same derivation run on each desktop platform.
 
 <img src="docs/images/hd-wallet-linux-2a3b75.webp" width="680" alt="hd-wallet Linux">
 
+<img src="docs/images/hd-wallet-macos-9398bc.webp" width="680" alt="hd-wallet macOS">
