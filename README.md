@@ -53,3 +53,4 @@ The screenshots below show the same derivation run on each desktop platform.
 
 Run `hd-wallet derive --config config.yaml --account 0` to print public keys, receive addresses, change addresses and the account xpub. Python callers can pass the same mnemonic or xprv directly to the derivation API and request receive and change chains by index.
 
+Use `--change 1` to export the change chain explicitly and `--format json` for machine-readable output.
