@@ -56,3 +56,4 @@ Run `hd-wallet derive --config config.yaml --account 0` to print public keys, re
 Use `--change 1` to export the change chain explicitly and `--format json` for machine-readable output.
 
 ## Output
+
