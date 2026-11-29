@@ -57,3 +57,4 @@ Use `--change 1` to export the change chain explicitly and `--format json` for m
 
 ## Output
 
+![hd-wallet verification output](docs/images/hd-wallet-view1-ee5b40.webp)
