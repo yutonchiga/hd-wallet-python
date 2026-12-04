@@ -61,3 +61,4 @@ Use `--change 1` to export the change chain explicitly and `--format json` for m
 
 The report lists public keys, addresses and xpub watch-only data for each derived index. Output can be saved for offline reconciliation and compared against a watch-only wallet without exposing seed material.
 
+## Limitations
