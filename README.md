@@ -63,3 +63,5 @@ The report lists public keys, addresses and xpub watch-only data for each derive
 
 ## Limitations
 
+- Supports BIP32 and BIP44 derivation; other derivation schemes and hardware wallet transports are out of scope.
+- Mnemonic creation and BIP39 passphrase policy are left to the caller; the library focuses on derivation from supplied material.
