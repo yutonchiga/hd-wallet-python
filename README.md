@@ -66,3 +66,4 @@ The report lists public keys, addresses and xpub watch-only data for each derive
 - Supports BIP32 and BIP44 derivation; other derivation schemes and hardware wallet transports are out of scope.
 - Mnemonic creation and BIP39 passphrase policy are left to the caller; the library focuses on derivation from supplied material.
 - The package does not sign or broadcast transactions and does not manage UTXO coin selection.
+- Seed phrases, xprv keys and exported private material must be stored offline and handled by the operator.
