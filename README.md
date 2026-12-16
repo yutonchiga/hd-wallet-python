@@ -67,3 +67,5 @@ The report lists public keys, addresses and xpub watch-only data for each derive
 - Mnemonic creation and BIP39 passphrase policy are left to the caller; the library focuses on derivation from supplied material.
 - The package does not sign or broadcast transactions and does not manage UTXO coin selection.
 - Seed phrases, xprv keys and exported private material must be stored offline and handled by the operator.
+- Derived paths must match the wallet that created the source mnemonic or xprv.
+- Watch-only xpub data cannot derive private keys or sign transactions.
