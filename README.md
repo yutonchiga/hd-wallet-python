@@ -69,3 +69,4 @@ The report lists public keys, addresses and xpub watch-only data for each derive
 - Seed phrases, xprv keys and exported private material must be stored offline and handled by the operator.
 - Derived paths must match the wallet that created the source mnemonic or xprv.
 - Watch-only xpub data cannot derive private keys or sign transactions.
+- Released under the MIT license; see [LICENSE](LICENSE) for terms.
