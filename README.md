@@ -94,3 +94,7 @@ Input is classified by shape: a token with no whitespace and more than 80 charac
 
 The watch workflow expects an account-level extended public key. Supplying an xprv, or an xpub at a deeper or shallower depth than the account level, produces a mismatch when the receive and change chains are built. Run `inspect` first to confirm the depth and version bytes.
 
+### Why do derived addresses differ from another wallet?
+
+Account and change indexes are positional arguments and default to `0`. A different account index, a different change chain, or a passphrase-protected mnemonic will produce a different tree. Compare the printed `account_xpub` before comparing individual addresses.
+
