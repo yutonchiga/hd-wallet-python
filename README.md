@@ -98,3 +98,7 @@ The watch workflow expects an account-level extended public key. Supplying an xp
 
 Account and change indexes are positional arguments and default to `0`. A different account index, a different change chain, or a passphrase-protected mnemonic will produce a different tree. Compare the printed `account_xpub` before comparing individual addresses.
 
+## Limitations
+
+The tool covers BIP39 seed handling and extended key derivation only. It does not sign transactions, broadcast to a network, manage UTXOs, or store keys in an encrypted vault. Mnemonic passphrases are not accepted as a separate argument, so phrases created with a non-empty passphrase cannot be reproduced here.
+
