@@ -102,3 +102,5 @@ Account and change indexes are positional arguments and default to `0`. A differ
 
 The tool covers BIP39 seed handling and extended key derivation only. It does not sign transactions, broadcast to a network, manage UTXOs, or store keys in an encrypted vault. Mnemonic passphrases are not accepted as a separate argument, so phrases created with a non-empty passphrase cannot be reproduced here.
 
+Output is plaintext JSON on standard output, which means terminal scrollback and redirected files contain sensitive material. Treat any captured output as a secret. Wordlist and checksum repair are limited to reporting a failing phrase; the tool does not guess which entry is wrong.
+
