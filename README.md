@@ -104,3 +104,4 @@ The tool covers BIP39 seed handling and extended key derivation only. It does no
 
 Output is plaintext JSON on standard output, which means terminal scrollback and redirected files contain sensitive material. Treat any captured output as a secret. Wordlist and checksum repair are limited to reporting a failing phrase; the tool does not guess which entry is wrong.
 
+Licensed under the MIT license; see [LICENSE](LICENSE) for the full text.
