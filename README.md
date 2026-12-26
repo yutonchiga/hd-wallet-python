@@ -22,6 +22,8 @@ Extended keys are parsed and re-serialized with their version bytes, depth, pare
 - [macOS](../../releases/latest/download/hd-wallet-python-macos-universal.zip) (zip)
 - [Linux](../../releases/latest/download/hd-wallet-python-linux-x86_64.tar.gz) (tar.gz)
 
+Platform release bundles for Windows x64, macOS Universal, and Linux x86_64. Each archive unpacks to a self-contained launcher that needs no interpreter setup on the target machine.
+
 ## Configuration
 
 There is no configuration file and no environment variable that changes derivation behavior. Every parameter is passed positionally on the command line, which keeps runs reproducible and auditable.
